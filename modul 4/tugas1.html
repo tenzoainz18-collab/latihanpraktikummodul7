@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Toko Elektronik Cepat</title>
+        
+        <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+            padding:20px;
+        }
+        
+        header{
+            background:#0d6efd;
+            color:white;
+            padding:15px;
+            text-align:center;
+            border-radius:10px;
+        }
+        
+        #waktu{
+            margin-top:10px;
+            font-size:14px;
+        }
+        .container{
+            display:flex;
+            gap:20px;
+            margin-top:20px;
+        }
+        .sidebar{
+            width:25%;
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 0 5px rgba(0,0,0,0.2);
+        }
+        .sidebar ul{
+            list-style:none;
+            padding:0;
+        }
+        .sidebar li{
+            padding:10px;
+            margin:5px 0;
+            background:#e9ecef;
+            cursor:pointer;
+            border-radius:5px;
+        }
+        .sidebar li:hover{
+            background:#d6d8db;
+        }
+        .main{
+            flex:1;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 5px rgba(0,0,0,0.2);
+        }
+        img{
+            width:100%;
+            max-width:500px;
+            height:300px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+        button{
+            padding:10px 15px;
+            margin:5px;
+            cursor:pointer;
+        }
+        .form-group{
+            margin-top:10px;
+        }
+        input{
+            width:100%;
+            padding:8px;
+            margin-top:5px;
+        }
+        #output{
+            margin-top:20px;
+            background:#e8f5e9;
+            padding:15px;
+            border-radius:10px;
+            }
+            </style>
+    </head>
+
+<body>
+    <header>
+        <h1>Toko Elektronik Cepat</h1>
+        <div id="waktu"></div>
+    </header>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h3>Daftar Produk</h3>
+            <ul id="daftarProduk"></ul>
+        </div>
+        
+        <div class="main">
+            <img id="gambarProduk" src="" alt="Produk">
+            
+            <br><br>
+            
+            <button onclick="gantiGambar(-1)">Previous</button>
+            <button onclick="gantiGambar(1)">Next</button>
+            
+            <h2 id="namaProduk"></h2>
+            <h3 id="hargaProduk"></h3>
+            <hr>
+            <h3>Form Pemesanan</h3>
+            <div class="form-group">
+                <label>Nama Pemesan</label>
+                <input type="text" id="namaPemesan">
+            </div>
+            
+            <div class="form-group">
+                <label>Jumlah Pesan</label>
+                <input type="number" id="jumlahPesan">
+            </div>
+            
+            <div class="form-group">
+                <label>Kode Promo</label>
+                <input type="text" id="kodePromo" placeholder="DISKON10">
+            </div>
+            <br>
+            <button onclick="pesanProduk()">Pesan Sekarang</button>
+            
+            <div id="output"></div>
+        </div>
+    </div>
+
+<script>
+
+// DATA PRODUK
+    var produk = [
+        {
+            nama:"Laptop ASUS VivoBook",
+            harga:7500000,
+            gambar:[
+                src="Laptop.jpeg",,
+                "https://placehold.co/500x300/2980b9/ffffff?text=Laptop+2",
+                "https://placehold.co/500x300/1abc9c/ffffff?text=Laptop+3"
+            ]
+        },
+        {
+            nama:"Smartphone Samsung",
+            harga:4500000,
+            gambar:[
+                src="Samsung1.jpeg",
+                "https://placehold.co/500x300/c0392b/ffffff?text=HP+2",
+                "https://placehold.co/500x300/f39c12/ffffff?text=HP+3"
+            ]
+        },
+        {
+            nama:"Smart TV LG 43 Inch",
+            harga:5200000,
+            gambar:[
+                src="Tv.jpeg",
+                "https://placehold.co/500x300/27ae60/ffffff?text=TV+2",
+                "https://placehold.co/500x300/16a085/ffffff?text=TV+3"
+            ]
+        }
+    ];
+
+    // WAKTU REALTIME
+    function tampilkanWaktu(){
+        var sekarang = new Date();
+        document.getElementById("waktu").innerHTML =
+        sekarang.toLocaleDateString("id-ID") +
+        " | " +
+        sekarang.toLocaleTimeString("id-ID");
+    }
+    setInterval(tampilkanWaktu,1000);
+    tampilkanWaktu();
+    // PRODUK AKTIF
+    var indexProduk = 0;
+    var indexGambar = 0;
+    function tampilkanProduk(){
+        
+        document.getElementById("gambarProduk").src =
+        produk[indexProduk].gambar[indexGambar];
+        document.getElementById("namaProduk").innerHTML =
+        produk[indexProduk].nama;
+        document.getElementById("hargaProduk").innerHTML =
+        "Rp " + produk[indexProduk].harga.toLocaleString("id-ID");
+    }
+
+// SLIDESHOW
+    function gantiGambar(arah){
+        indexGambar += arah;
+        if(indexGambar >= produk[indexProduk].gambar.length){
+            indexGambar = 0;
+        }
+        if(indexGambar < 0){
+            indexGambar =
+            produk[indexProduk].gambar.length - 1;
+        }
+    tampilkanProduk();
+}
+
+// DAFTAR PRODUK
+    function tampilkanDaftarProduk(){
+        var daftar = document.getElementById("daftarProduk");
+        for(let i=0;i<produk.length;i++){
+            daftar.innerHTML +=
+            "<li onclick='pilihProduk("+i+")'>" +
+                produk[i].nama +
+                "</li>";
+            }
+        }
+        
+        function pilihProduk(index){
+            indexProduk = index;
+            indexGambar = 0;
+            tampilkanProduk();
+}
+
+// PEMESANAN
+    function pesanProduk(){
+        var nama =
+        document.getElementById("namaPemesan").value;
+        var jumlah =
+        parseInt(document.getElementById("jumlahPesan").value);
+        var promo =
+        document.getElementById("kodePromo").value.toUpperCase();
+        if(nama == "" || isNaN(jumlah) || jumlah <= 0){
+            alert("Nama dan jumlah pesan harus valid!");
+            return;
+        }
+        var harga = produk[indexProduk].harga;
+        var subtotal = harga * jumlah;
+        var potongan = 0;
+        if(promo == "DISKON10"){
+            potongan = subtotal * 0.10;
+        }
+        var totalAkhir = subtotal - potongan;
+        var orderID =
+        "INV-" +
+        Math.floor(10000 + Math.random() * 90000);
+        document.getElementById("output").innerHTML =
+        "<h3>Struk Pemesanan</h3>" +
+        "<p><b>Order ID:</b> " + orderID + "</p>" +
+        "<p><b>Nama Pemesan:</b> " + nama + "</p>" +
+        "<p><b>Produk:</b> " + produk[indexProduk].nama + "</p>" +
+        "<p><b>Jumlah:</b> " + jumlah + "</p>" +
+        "<p><b>Subtotal:</b> Rp " +
+            subtotal.toLocaleString('id-ID') + "</p>" +
+            "<p><b>Potongan:</b> Rp " +
+                potongan.toLocaleString('id-ID') + "</p>" +
+                "<p><b>Total Akhir:</b> Rp " +
+                    totalAkhir.toLocaleString('id-ID') + "</p>";
+                }
+
+// LOAD AWAL
+                tampilkanDaftarProduk();
+                tampilkanProduk();
+                </script>
+                </body>
+                </html>

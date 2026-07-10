@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* Default = Desktop */
+body {
+    background-color: lightblue; /* biru untuk desktop */
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+/* Teks responsif */
+h1 {
+    font-size: 36px;
+}
+
+p {
+    font-size: 20px;
+}
+/* GRID 3 KOLOM */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+.grid-item {
+    background-color: #2196F3;
+    color: white;
+    padding: 20px;
+    font-size: 18px;
+}
+/* TABLET / SMARTPHONE */
+@media only screen and (max-width: 600px) {
+    body {
+        background-color: red; /* merah untuk smartphone */
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr; /* jadi 1 kolom */
+    }
+}
+</style>
+</head>
+<body>
+<h1>Praktikum Responsive Grid</h1>
+<p>Ini adalah contoh layout grid responsive dengan perubahan warna background dan ukuran teks sesuai ukuran layar.</p>
+<div class="grid-container">
+    <div class="grid-item">Item 1</div>
+    <div class="grid-item">Item 2</div>
+    <div class="grid-item">Item 3</div>
+</div>
+</body>
+</html>
